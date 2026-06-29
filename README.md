@@ -1,4 +1,4 @@
-# BrieFeed — Premium No-Noise Intelligence Engine
+# BrieFeed 
 
 BrieFeed is a high-end, minimal editorial RSS reader and news briefing console built using **Next.js**, **Three.js WebGL**, and **Prisma**. It is designed to deliver a premium, undistracted intelligence feed that filters clutter and focuses purely on high-fidelity information.
 
@@ -60,4 +60,4 @@ OPENROUTER_API_KEY="your-openrouter-key"
 ```bash
 npm run dev
 ```
-
+Currently deployed at https://briefeed.onrender.com
