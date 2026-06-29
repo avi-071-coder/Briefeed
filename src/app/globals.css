@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+:root {
+  /* DARK MODE FIRST - LUXURY EDITORIAL THEME */
+  --background: #050505; /* Deep, pure dark */
+  --foreground: #F5F5F5; /* Soft, readable white */
+
+  --card: #0A0A0A; /* Slightly lighter than background */
+  --card-foreground: #F5F5F5;
+
+  --popover: #0A0A0A;
+  --popover-foreground: #F5F5F5;
+
+  --primary: #FFFFFF;
+  --primary-foreground: #000000;
+
+  --secondary: #1A1A1A;
+  --secondary-foreground: #D4D4D4;
+
+  --muted: #1A1A1A;
+  --muted-foreground: #A3A3A3;
+
+  --accent: #1A1A1A;
+  --accent-foreground: #F5F5F5;
+
+  --destructive: #7F1D1D;
+  --destructive-foreground: #FEF2F2;
+
+  --border: #262626;
+  --input: #262626;
+  --ring: #D4D4D4;
+
+  --radius: 0.5rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar hidden removed to allow native Windows scrolling */
+
+/* Selection color */
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* Hide Next.js dev indicators completely */
+nextjs-portal,
+#__next-build-watcher,
+#nextjs-build-indicator,
+[data-nextjs-toast],
+.nextjs-toast,
+#next-route-announcer {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ─── CROSS-DEVICE & PWA SUPPORT ─── */
+
+/* Safe areas for iPhone notch / Dynamic Island */
+html {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Standard app-like touch scrolling and overscroll prevention */
+html, body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
+}
+
+/* Prevent tap highlight flash on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent text size adjustment on orientation change (iOS/Android) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Touch targets — minimum 44px on mobile per Apple HIG */
+@media (max-width: 768px) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+
+/* PWA standalone mode — extra top padding for status bar */
+@media all and (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Custom dialog overlay override to let Three.js glow shine through */
+div[class*="bg-black/90"] {
+  background-color: rgba(5, 5, 5, 0.65) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Input styling for date pickers on iOS */
+input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: dark;
+}
